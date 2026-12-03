@@ -1,0 +1,10 @@
+{
+    "module_name": "qmk-adaptive-keys",
+    "maintainer": "nathrema",
+    "keycodes": [
+        {
+            "key": "CM_ADAPTIVE_MAGIC",
+            "aliases": ["CM_MAGIC"]
+        }
+    ]
+}
