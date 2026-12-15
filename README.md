@@ -78,7 +78,7 @@ Note: A character **must only appear once** as `INITIAL_KEY`.
 
 ## Options
 `#def TRANSITIVE_ADAPTIVE`  
-When defined, adaptive swaps are transitive meaning swaps can be chained.  
+When defined, adaptive swaps are transitive. Swaps can be chained.  
 For example, if you had two swaps defined:  
 `E E/U` `K E/C`
 
