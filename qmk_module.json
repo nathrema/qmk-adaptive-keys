@@ -3,8 +3,8 @@
     "maintainer": "nathrema",
     "keycodes": [
         {
-            "key": "CM_ADAPTIVE_MAGIC",
-            "aliases": ["CM_MAGIC"]
+            "key": "KC_ADAPTIVE_MAGIC",
+            "aliases": ["KC_MAGIC"]
         }
     ]
 }
