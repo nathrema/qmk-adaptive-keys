@@ -79,16 +79,16 @@ Note: A character **must only appear once** as `INITIAL_KEY`.
 ## Options
 `#def TRANSITIVE_ADAPTIVE`  
 When defined, adaptive swaps are transitive. Swaps can be chained.  
-For example, if you had two swaps defined:  
+For example, if you have two swaps defined:  
 `E E/U` `K E/C`
 
 To spell `keep` without transitive, you'd push:  
 `kcep`  
-Only `K E/C` was triggered.  
+Only `K E/C` is triggered.  
 
 With transitive, you'd push:  
 `kcup`  
-Swapped `E` also triggered `E E/U`.
+The swapped `E` from `K E/C` also triggers `E E/U`.
 
 ## Usage
 
