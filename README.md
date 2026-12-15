@@ -33,7 +33,7 @@ And here is the equivalent implementation:
 adaptive_keys.def
 
 ON_ALL(KC_QUOT);
-REPLACE(CM_ADAPTIVE_MAGIC, KC_R);
+REPLACE(KC_ADAPTIVE_MAGIC, KC_R);
 ```
 
 With this rule in place, instead of inputting `'r` we input `'◇`. `r` is now on a different finger than `'` until the next keypress, eliminating the SFB and improving the speed of our inputs.
@@ -76,6 +76,20 @@ After pressing `INITIAL_KEY`, replace `KEY1` with `KEY2`.
 
 Note: A character **must only appear once** as `INITIAL_KEY`.
 
+## Options
+`#def TRANSITIVE_ADAPTIVE`
+When defined, adaptive swaps are transitive, meaning swaps can be chained.
+For example, if you had two swaps defined:
+`E E/U` `K E/C`
+
+To spell `keep` without transitive, you'd push:
+`kcep`
+Only `K E/C` was triggered.
+
+With transitive, you'd push:
+`kcup`
+Swapped `E` also triggered `E E/U`.
+
 ## Usage
 
 1. Copy `adaptive_keys.h` and the `example` folder to your keyboard's keymap directory.
@@ -84,7 +98,7 @@ For example: `qmk_firmware/keyboards/<keyboard brand>/<keyboard name>/<keyboard 
 2. Create a keymap using QMK's [Configurator](https://config.qmk.fm).
 
 3. If you'd like to include an adaptive magic key, apply the ANY function to a key.  
-Paste `CM_ADAPTIVE_MAGIC` into the ANY key's text field. 
+Paste `KC_ADAPTIVE_MAGIC` into the ANY key's text field. 
 
 5. Download `keymap.json` to the `example` folder we copied.
   

@@ -1,5 +1,5 @@
 {
-    "module_name": "qmk-adaptive-keys",
+    "module_name": "Adaptive Keys",
     "maintainer": "nathrema",
     "keycodes": [
         {

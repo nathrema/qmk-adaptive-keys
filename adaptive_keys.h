@@ -4,7 +4,7 @@ static uint16_t adaptive_magic_default = QK_REP;
 static int marked_layer = -1;
 
 enum adaptive_keycodes {
-  CM_ADAPTIVE_MAGIC = SAFE_RANGE,
+  KC_ADAPTIVE_MAGIC = SAFE_RANGE,
 };
 
 void set_adaptive_magic_default(uint16_t default_key) {
@@ -17,7 +17,7 @@ bool should_process_key_adaptive(uint16_t keycode) {
 
 bool process_adaptive_magic(uint16_t keycode, const keyrecord_t *record) {
       switch(keycode) {
-    case CM_ADAPTIVE_MAGIC:
+    case KC_ADAPTIVE_MAGIC:
       if (adaptive_magic_default == QK_REP) {
         if (get_repeat_key_count()) {
                 return true;
@@ -36,7 +36,7 @@ bool process_adaptive_magic(uint16_t keycode, const keyrecord_t *record) {
 }
 
 void tap_code_adaptive(uint16_t keycode, const keyrecord_t *record) {
-    if (keycode == CM_ADAPTIVE_MAGIC) {
+    if (keycode == KC_ADAPTIVE_MAGIC) {
         process_adaptive_magic(keycode, record);
     } else {
         tap_code(keycode);
@@ -63,7 +63,7 @@ bool process_adaptive_swap(uint16_t keycode, const keyrecord_t *record) {
       uint16_t first = KC_NO;
       uint16_t second = KC_NO;
 
-      if (keycode != CM_ADAPTIVE_MAGIC) {
+      if (keycode != KC_ADAPTIVE_MAGIC) {
         keycode = keycode_base;
       }
 
@@ -120,7 +120,7 @@ bool process_adaptive_swap(uint16_t keycode, const keyrecord_t *record) {
 	if (second == OS_LSFT || second == OS_RSFT) {
 		add_oneshot_mods(MOD_BIT(KC_LSFT));
 	}
-	if (second != CM_ADAPTIVE_MAGIC) {
+	if (second != KC_ADAPTIVE_MAGIC) {
         	set_last_keycode(second);
 	}
       }
@@ -140,8 +140,19 @@ bool process_adaptive_swap(uint16_t keycode, const keyrecord_t *record) {
 #define SWAP(...)
 #include "adaptive_keys.def"
     }
+
     prior_saved_mods = get_mods();
-    prior_keycode = keycode;
+
+    if (!should_process_key && second != KC_NO) {
+#ifdef TRANSITIVE_ADAPTIVE
+        prior_keycode = second;
+#endif
+#ifndef TRANSITIVE_ADAPTIVE
+        prior_keycode = keycode;
+#endif
+    } else {
+        prior_keycode = keycode;
+    }
   }
   return should_process_key;
 }
@@ -154,7 +165,7 @@ bool process_adaptive_swap(uint16_t keycode, const keyrecord_t *record) {
 
 bool remember_last_key_adaptive(uint16_t keycode, keyrecord_t* record, uint8_t* remembered_mods) {
     switch (keycode) {
-        case CM_ADAPTIVE_MAGIC:
+        case KC_ADAPTIVE_MAGIC:
             return false;
     }
 
